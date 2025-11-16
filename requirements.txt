@@ -1,0 +1,6 @@
+# Requirements for this Python project
+# Install with: pip install -r requirements.txt
+fastapi
+uvicorn[standard]
+jinja2
+

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Video Player</title>
+    <!-- Tailwind CDN for quick dev (use proper build for production) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-100 min-h-screen flex items-center justify-center">
+    <div class="max-w-4xl w-full p-6">
+      <h1 class="text-2xl font-semibold mb-4 text-center">FastAPI Video Player</h1>
+
+      <div class="bg-white rounded-lg shadow p-4">
+        <div class="mb-3">
+          <label class="block text-sm font-medium text-slate-700">Load sample or local file</label>
+          <div class="flex gap-2 mt-2">
+            <button id="load-sample" class="px-3 py-1 bg-indigo-600 text-white rounded">Load sample</button>
+            <input id="file-input" type="file" accept="video/*" class="file:mr-4" />
+          </div>
+        </div>
+
+        <div class="relative">
+          <video id="video" class="w-full rounded bg-black" controls>
+            <!-- fallback source if JS is disabled -->
+            <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button id="playpause" class="px-3 py-1 bg-slate-700 text-white rounded">Play</button>
+            <button id="mute" class="px-3 py-1 bg-slate-700 text-white rounded">Mute</button>
+          </div>
+          <div class="text-sm text-slate-600"><span id="time">0:00 / 0:00</span></div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-3">This demo uses the Tailwind Play CDN — for production compile Tailwind instead.</p>
+    </div>
+
+    <script src="/static/player.js"></script>
+  </body>
+</html>

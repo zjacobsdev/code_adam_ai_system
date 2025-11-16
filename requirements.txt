@@ -3,4 +3,9 @@
 fastapi
 uvicorn[standard]
 jinja2
+python-dotenv
+# Use headless build if you don't need GUI (recommended on servers):
+opencv-python-headless
+# Wrapper for ffmpeg; note: the ffmpeg binary may still be required on the system for full functionality
+ffmpeg-python
 

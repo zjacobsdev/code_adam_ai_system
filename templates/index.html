@@ -6,6 +6,23 @@
     <title>Video Player</title>
     <!-- Tailwind CDN for quick dev (use proper build for production) -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Blinking cursor for chat placeholder */
+      @keyframes blink {
+        0% { opacity: 1 }
+        50% { opacity: 0 }
+        100% { opacity: 1 }
+      }
+      .blinking-cursor {
+        display: inline-block;
+        width: 1px;
+        height: 1rem;
+        background: #64748b; /* slate-500 */
+        margin-left: 6px;
+        animation: blink 1s steps(2, start) infinite;
+      }
+      .chat-placeholder { pointer-events: none; }
+    </style>
   </head>
   <body class="bg-slate-100 min-h-screen flex items-center justify-center">
     <div class="max-w-4xl w-full p-6">
@@ -29,12 +46,29 @@
         </div>
 
         <div class="mt-3 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-2">
-            <button id="playpause" class="px-3 py-1 bg-slate-700 text-white rounded">Play</button>
-            <button id="mute" class="px-3 py-1 bg-slate-700 text-white rounded">Mute</button>
+            <div class="flex items-center gap-2">
+              <button id="playpause" class="px-3 py-1 bg-slate-700 text-white rounded">Play</button>
+              <button id="mute" class="px-3 py-1 bg-slate-700 text-white rounded">Mute</button>
+            </div>
+            <div class="text-sm text-slate-600"><span id="time">0:00 / 0:00</span></div>
           </div>
-          <div class="text-sm text-slate-600"><span id="time">0:00 / 0:00</span></div>
-        </div>
+
+          <!-- Chat area placed directly under the video player, centered and uniform -->
+          <div id="chat-area" class="mt-4 border-t pt-4">
+            <div class="max-w-3xl mx-auto">
+              <div id="chat-history" class="bg-slate-50 border rounded p-3 max-h-36 overflow-auto text-sm text-slate-800"></div>
+              <div class="mt-3 flex items-center gap-3">
+                <div class="relative flex-1">
+                  <input id="chat-input" type="text" aria-label="Chat input" class="w-full rounded border px-3 py-2 bg-transparent relative z-10" />
+                  <div id="chat-placeholder" class="chat-placeholder absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <span>Type what you want to identify in the video (e.g. 'faces', 'car', 'action at current time')</span>
+                    <span class="blinking-cursor"></span>
+                  </div>
+                </div>
+                <button id="chat-send" class="px-4 py-2 bg-indigo-600 text-white rounded">Send</button>
+              </div>
+            </div>
+          </div>
       </div>
 
       <p class="text-xs text-slate-500 mt-3">This demo uses the Tailwind Play CDN — for production compile Tailwind instead.</p>

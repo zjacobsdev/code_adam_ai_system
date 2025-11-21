@@ -40,3 +40,67 @@ fileInput.addEventListener('change', (e)=>{
   video.src = url;
   video.play();
 });
+
+// Chat UI: send prompt to backend to 'identify' things in the video
+const chatHistory = document.getElementById('chat-history');
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+const chatPlaceholder = document.getElementById('chat-placeholder');
+
+function appendBubble(text, cls) {
+  const el = document.createElement('div');
+  el.className = (cls || 'bg-slate-100') + ' rounded px-3 py-2';
+  el.textContent = text;
+  chatHistory.appendChild(el);
+  chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+async function sendPrompt(){
+  const prompt = chatInput.value && chatInput.value.trim();
+  if (!prompt) return;
+  // show user bubble
+  appendBubble('You: ' + prompt, 'bg-indigo-50 text-slate-800');
+  chatInput.value = '';
+  // update placeholder visibility after clearing
+  if (chatPlaceholder) chatPlaceholder.style.display = 'flex';
+
+  const payload = { prompt };
+  // include current video time if available
+  if (video && !isNaN(video.currentTime)) payload.time = Math.floor(video.currentTime);
+
+  try {
+    const res = await fetch('/identify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error('Network response not ok');
+    const data = await res.json();
+    appendBubble('Assistant: ' + (data.result || JSON.stringify(data)), 'bg-slate-100 text-slate-900');
+  } catch (err) {
+    appendBubble('Error: ' + (err.message || err), 'bg-rose-100 text-rose-800');
+  }
+}
+
+chatSend.addEventListener('click', sendPrompt);
+chatInput.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') { e.preventDefault(); sendPrompt(); } });
+
+// Toggle the overlay placeholder with blinking cursor depending on input content/focus
+function updatePlaceholder(){
+  if (!chatPlaceholder || !chatInput) return;
+  if (chatInput.value && chatInput.value.trim().length > 0) {
+    chatPlaceholder.style.display = 'none';
+  } else if (document.activeElement === chatInput) {
+    // keep it visible while focused but hidden so caret is visible via native input
+    chatPlaceholder.style.display = 'none';
+  } else {
+    chatPlaceholder.style.display = 'flex';
+  }
+}
+
+chatInput.addEventListener('input', updatePlaceholder);
+chatInput.addEventListener('focus', updatePlaceholder);
+chatInput.addEventListener('blur', updatePlaceholder);
+
+// initialize placeholder state
+updatePlaceholder();
